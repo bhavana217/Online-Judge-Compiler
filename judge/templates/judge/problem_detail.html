@@ -1,0 +1,20 @@
+        <!doctype html>
+        <html>
+        <head><title>{{ problem.title }}</title></head>
+        <body>
+        <a href="/">Home</a> | <a href="/admin/">Admin</a>
+        <h1>{{ problem.title }}</h1>
+        <div>{{ problem.statement|linebreaks }}</div>
+        <h3>Sample Tests</h3>
+        <ul>
+        {% for s in samples %}
+          <li><pre>Input:
+{{ s.input_data }}</pre><pre>Output:
+{{ s.expected_output }}</pre></li>
+        {% empty %}
+          <li>No sample tests.</li>
+        {% endfor %}
+        </ul>
+        <a href="{% url 'submit_solution' problem.slug %}">Submit solution</a>
+        </body>
+        </html>

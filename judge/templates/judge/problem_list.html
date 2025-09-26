@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><title>Problems</title></head>
+<body>
+<h1>Problems</h1>
+<ul>
+{% for p in problems %}
+  <li><a href="{% url 'problem_detail' p.slug %}">{{ p.title }}</a></li>
+{% empty %}
+  <li>No problems yet. Add some in /admin/</li>
+{% endfor %}
+</ul>
+</body>
+</html>
